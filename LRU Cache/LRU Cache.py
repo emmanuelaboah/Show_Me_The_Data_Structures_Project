@@ -1,79 +1,43 @@
-#The Boilerplate code for this course was used as a template in this solution
+"""Least recently used cache for the Udacity data structures exercise."""
 
-import collections
-#from collections import deque
 from collections import OrderedDict
 
 
-class LRU_Cache(object):
-
+class LRU_Cache:
     def __init__(self, capacity):
-        # Initialize class variables
+        if type(capacity) is not int or capacity < 0:
+            raise ValueError("Capacity must be a nonnegative integer")
         self.capacity = capacity
         self.cache = OrderedDict()
-        #self.order = deque()
 
     def get(self, key):
-        # Retrieve item from provided key. Return -1 if nonexistent. 
-        #if key is None:
-         # return -1
-
-        #return self.cache.get(key, -1)
-        if key in self.cache.keys():
-            value = self.cache.pop(key)
-            self.cache[key] = value
-            return value
-
-        else:
+        if key not in self.cache:
             return -1
+        value = self.cache.pop(key)
+        self.cache[key] = value
+        return value
 
     def set(self, key, value):
-        # Set the value if the key is not present in the cache. If the cache is at capacity remove the oldest item. 
-        #if len(self.order) >= self.capacity:
-        	#del self.cache[self.order.popleft()]
-
-        #self.order.append(key)
-        #self.cache[key] = value\
-
-        try:
+        if not self.capacity:
+            return
+        if key in self.cache:
             self.cache.pop(key)
-
-        except KeyError:
-
-            if len(self.cache) >= self.capacity:
-                self.cache.popitem(last = False)
-
+        elif len(self.cache) == self.capacity:
+            self.cache.popitem(last=False)
         self.cache[key] = value
 
 
-our_cache = LRU_Cache(5)
-
-our_cache.set(1, 1);
-our_cache.set(2, 2);
-our_cache.set(3, 3);
-our_cache.set(4, 4);
-
-
-print(our_cache.get(1))       # returns 1
-print(our_cache.get(2))       # returns 2
-print(our_cache.get(9))      # returns -1 because the cache reached it's capacity and 3 was the least recently used entry
-
-our_cache = LRU_Cache(1)
-
-our_cache.set(5, 5)
-our_cache.set(6, 6)
-print(our_cache.get(3)) # Return -1
-
-our_cache.set(7, 7);
-print(our_cache.get(4)) 
-
-
-our_cache = LRU_Cache(2)
-
-our_cache.set(1, 1)
-our_cache.set(2, 2)
-our_cache.set(3, 3)
-
-print(our_cache.get(1))  # Return -1
-print(our_cache.get(2))  # Return 2
-print(our_cache.get(3))  # Return 3
+if __name__ == "__main__":
+    cache = LRU_Cache(2)
+    cache.set("a", 1)
+    cache.set("b", 2)
+    assert cache.get("a") == 1
+    cache.set("c", 3)
+    assert cache.get("b") == -1
+    cache.set("a", 4)
+    cache.set("d", 0)
+    assert cache.get("c") == -1
+    assert cache.get("a") == 4 and cache.get("d") == 0
+    disabled = LRU_Cache(0)
+    disabled.set(1, 1)
+    assert disabled.get(1) == -1
