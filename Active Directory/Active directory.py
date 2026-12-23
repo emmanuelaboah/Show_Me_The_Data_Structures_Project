@@ -20,40 +20,29 @@ class Group(object):
         return self.name
 
 
-parent = Group("parent")
-child = Group("child")
-sub_child = Group("subchild")
-
-sub_child_user = "sub_child_user"
-sub_child.add_user(sub_child_user)
-
-child.add_group(sub_child)
-parent.add_group(child)
-
-
 def is_user_in_group(user, group):
-    """
-    Return True if user is in the group, False otherwise.
+    """Search direct and inherited memberships, including cyclic group graphs."""
+    pending = [group]
+    visited = {group}
+    while pending:
+        current = pending.pop()
+        if user in current.get_users():
+            return True
+        for child in current.get_groups():
+            if child not in visited:
+                visited.add(child)
+                pending.append(child)
+    return False
 
-    Args:
-      user(str): user name/id
-      group(class:Group): group to check user membership against
-    """
 
-    # Set the output to false
-    output = False
-
-    if user == group.get_name():
-        return True
-
-    if user in group.get_users():
-        return True
-
-    for g in group.get_groups():
-        return is_user_in_group(user, g)
-
-    return output
-
-print(is_user_in_group("child", child))  # True
-print(is_user_in_group("sub_child_user", parent))  # True
-print(is_user_in_group("", child))  # False
+if __name__ == "__main__":
+    root, first, second = Group("root"), Group("first"), Group("second")
+    root.add_group(first)
+    root.add_group(second)
+    second.add_user("member")
+    second.add_group(root)
+    assert is_user_in_group("member", root)
+    assert is_user_in_group("member", second)
+    assert not is_user_in_group("first", root)
+    assert not is_user_in_group("unknown", root)
+    print("Group membership checks passed")

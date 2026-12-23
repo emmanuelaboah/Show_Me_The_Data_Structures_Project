@@ -1,38 +1,5 @@
-# Active Directory
-In Windows Active Directory, a group can consist of user(s) and group(s) themselves. We can construct this hierarchy as such. 
-Where User is represented by str representing their ids:
+# Nested group membership
 
-```
-class Group(object):
-    def __init__(self, _name):
-        self.name = _name
-        self.groups = []
-        self.users = []
+A user can belong to a group directly or through any number of nested groups. Group names and user IDs are separate. A match on a group name alone is insufficient.
 
-    def add_group(self, group):
-        self.groups.append(group)
-
-    def add_user(self, user):
-        self.users.append(user)
-
-    def get_groups(self):
-        return self.groups
-
-    def get_users(self):
-        return self.users
-
-    def get_name(self):
-        return self.name
-
-
-parent = Group("parent")
-child = Group("child")
-sub_child = Group("subchild")
-
-sub_child_user = "sub_child_user"
-sub_child.add_user(sub_child_user)
-
-child.add_group(sub_child)
-parent.add_group(child)
-```
-The goal of this project is to write a function that provides an efficient look up of whether the user is in a group.
+[Implementation and regression checks](Active%20directory.py) · [Complexity](Explanation_4.txt)

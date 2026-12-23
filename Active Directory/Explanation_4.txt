@@ -1,4 +1,6 @@
- Recursion was used in the solution of this problem for finding the element.
- But before the recursion, it first checks if the user is the group name of the user is in group users and return true.
- As a result, the time complexity is O(n) since there is only one for loop for iteration.
- The space complexity is also O(1) because this can be considered as a constant since only one variable is assigned.
+A stack holds groups awaiting inspection. A visited set tracks group objects by identity.
+A repeated group may be a shared child or part of a cycle. Either way its users need only one inspection.
+
+With G reachable groups, E membership links between groups and U user entries,
+worst-case time is O(G + E + U) assuming constant-time set lookups.
+Marking groups when scheduling them bounds auxiliary space by O(G).

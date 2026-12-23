@@ -1,0 +1,23 @@
+name: Python exercise checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check inherited membership and cycles
+        run: python3 -W error "Active Directory/Active directory.py"
+      - name: Check eviction, updates and zero capacity
+        run: python3 -W error "LRU Cache/LRU Cache.py"
+      - name: Check set operations and input preservation
+        run: python3 -W error "Union and Intersection/Union and intersection.py"

@@ -1,7 +1,3 @@
-# Union and Intersection of Two Linked Lists
-The purpose of this project is to fill out the union and intersection functions. 
-The union of two sets A and B is the set of elements which are in A, in B, or in both A and B. 
-The intersection of two sets A and B, denoted by A ∩ B, is the set of all objects that are members of both the sets A and B.
+# Union and intersection of linked lists
 
-I implemented two linked lists and returned a linked list that is composed of either the union or intersection, respectively. 
-Afterwards, I created test cases and performed run time analysis on the code.
+[Both operations](Union%20and%20intersection.py) return a new list of distinct, hashable values in unspecified order. The union contains values from either input. The intersection contains values present in both. Neither operation changes the input lists.
